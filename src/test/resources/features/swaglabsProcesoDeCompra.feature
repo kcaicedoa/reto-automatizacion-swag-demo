@@ -11,4 +11,6 @@
     Escenario: Completar proceso de compra
       Dado que el usuario agrega los productos al carrito
       Cuando Termina el proceso de compra
-      Entonces Deberia ver un mensaje de compra exitosa
+        | nombre | apellido | codigoPostal |
+        | Carlos | Castro   | 0007         |
+      Entonces Deberia ver el mensaje Thank you for your order

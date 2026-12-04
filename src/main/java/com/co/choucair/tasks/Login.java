@@ -7,9 +7,7 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
-import net.serenitybdd.screenplay.actions.JavaScriptClick;
 import net.serenitybdd.screenplay.waits.WaitUntil;
-import org.apache.groovy.parser.antlr4.GroovyParser;
 
 import static com.co.choucair.userinterfaces.SwagLabsLoginPage.*;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
@@ -22,6 +20,10 @@ public class Login implements Task {
         this.userLoombokData = userLoombokData;
     }
 
+    public static Login onTheSite(UserLoombokData userLoombokData){
+        return Instrumented.instanceOf(Login.class).withProperties(userLoombokData);
+    }
+
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
@@ -32,7 +34,4 @@ public class Login implements Task {
         );
     }
 
-    public static Login onTheSite(UserLoombokData userLoombokData){
-        return Instrumented.instanceOf(Login.class).withProperties(userLoombokData);
-    }
 }
