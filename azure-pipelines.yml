@@ -29,3 +29,33 @@ steps:
       workingDirectory: '$(Build.SourcesDirectory)'
       script: |
         .\gradlew.bat clean test
+    continueOnError: true
+
+  - task: PowerShell@2
+    displayName: 'Generar reporte Serenity'
+    condition: succeededOrFailed()
+    inputs:
+      targetType: 'inline'
+      workingDirectory: '$(Build.SourcesDirectory)'
+      script: |
+        .\gradlew.bat aggregate
+
+  - task: PublishTestResults@2
+    displayName: 'Publicar resultados de pruebas'
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: '**/build/test-results/test/TEST-*.xml'
+      searchFolder: '$(Build.SourcesDirectory)'
+      mergeTestResults: true
+      failTaskOnFailedTests: true
+      failTaskOnMissingResultsFile: true
+      testRunTitle: 'Pruebas automatizadas Serenity BDD'
+
+  - task: PublishPipelineArtifact@1
+    displayName: 'Publicar reporte Serenity HTML'
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: '$(Build.SourcesDirectory)/build/reports/serenity'
+      artifact: 'Reporte-Serenity'
+      publishLocation: 'pipeline'
