@@ -56,6 +56,6 @@ steps:
     displayName: 'Publicar reporte Serenity HTML'
     condition: succeededOrFailed()
     inputs:
-      targetPath: '$(Build.SourcesDirectory)/build/reports/serenity'
+      targetPath: '$(Build.SourcesDirectory)/target'
       artifact: 'Reporte-Serenity'
       publishLocation: 'pipeline'
